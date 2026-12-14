@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>【JpH】次回王城戦：三つ巴「漁夫の利」＆駐屯維持作戦</title>
+<style>
+  :root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-light: #f8fafc;
+    --text-main: #1e293b;
+    --text-muted: #475569;
+    --accent-blue: #2563eb;
+    --accent-sky: #0284c7;
+    --accent-gold: #f59e0b;
+    --accent-red: #dc2626;
+    --border-color: #cbd5e1;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Meiryo", sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #e2e8f0;
+    color: var(--text-main);
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  }
+  /* ヘッダー */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 24px 20px;
+    border-bottom: 5px solid var(--accent-gold);
+  }
+  .hero-badge {
+    display: inline-block;
+    background-color: var(--accent-gold);
+    color: #0f172a;
+    font-weight: 800;
+    font-size: 0.75rem;
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 1.45rem;
+    line-height: 1.35;
+  }
+  .hero-meta {
+    font-size: 0.88rem;
+    color: #cbd5e1;
+    margin: 0;
+  }
+  /* ナビゲーション目次（スマホ横スクロール対応） */
+  .nav-bar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: #1e293b;
+    padding: 8px 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    white-space: nowrap;
+    border-bottom: 1px solid #334155;
+  }
+  .nav-bar a {
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: #334155;
+  }
+  .nav-bar a:hover {
+    background-color: var(--accent-blue);
+  }
+  .content {
+    padding: 20px 16px 36px 16px;
+  }
+  section {
+    margin-bottom: 28px;
+    scroll-margin-top: 52px;
+  }
+  h2 {
+    font-size: 1.15rem;
+    color: #0f172a;
+    border-left: 5px solid var(--accent-blue);
+    background-color: #f1f5f9;
+    padding: 8px 12px;
+    margin: 0 0 14px 0;
+    border-radius: 0 6px 6px 0;
+  }
+  /* 作戦図解フロー（レスポンシブ） */
+  .diagram-wrapper {
+    background-color: var(--bg-dark);
+    color: #f8fafc;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 24px;
+    border: 2px solid #1e3a8a;
+  }
+  .diagram-title {
+    text-align: center;
+    color: #fbbf24;
+    font-weight: bold;
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+  .flow-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  @media (min-width: 680px) {
+    .flow-grid {
+      flex-direction: row;
+      align-items: stretch;
+    }
+  }
+  .flow-card {
+    flex: 1;
+    background-color: var(--bg-card);
+    border: 1px solid #38bdf8;
+    border-radius: 8px;
+    padding: 12px;
+  }
+  .flow-arrow {
+    text-align: center;
+    color: #fbbf24;
+    font-weight: bold;
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+  @media (min-width: 680px) {
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-90deg);
+      width: 24px;
+    }
+  }
+  .phase-tag {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: bold;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+  }
+  .flow-card h3 {
+    margin: 2px 0 6px 0;
+    font-size: 0.98rem;
+    color: #38bdf8;
+  }
+  .flow-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #e2e8f0;
+    line-height: 1.5;
+  }
+  /* 汎用カード */
+  .card {
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+  }
+  .card h3 {
+    margin: 0 0 8px 0;
+    font-size: 1rem;
+    color: #1e40af;
+    border-bottom: 1px dashed #cbd5e1;
+    padding-bottom: 4px;
+  }
+  ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 6px;
+    font-size: 0.93rem;
+  }
+  /* テーブル（スマホ横スクロール対応） */
+  .table-wrap {
+    overflow-x: auto;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border: 1px solid #94a3b8;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 500px;
+  }
+  th, td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #cbd5e1;
+    border-right: 1px solid #cbd5e1;
+    text-align: left;
+  }
+  th {
+    background-color: #1e293b;
+    color: #ffffff;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  tr:nth-child(even) td {
+    background-color: #f1f5f9;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.82rem;
+  }
+  .b-red { background-color: #fee2e2; color: #991b1b; }
+  .b-blue { background-color: #dbeafe; color: #1e40af; }
+  .b-gold { background-color: #fef3c7; color: #92400e; }
+  .b-green { background-color: #dcfce7; color: #166534; }
+
+  /* 警告・重要ボックス */
+  .alert-box {
+    background-color: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-left: 5px solid #d97706;
+    border-radius: 6px;
+    padding: 12px 14px;
+    font-size: 0.9rem;
+  }
+  /* コピペ用号令ボックス */
+  .shout-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 600px) {
+    .shout-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .shout-item {
+    background-color: #f8fafc;
+    border: 1px solid #94a3b8;
+    border-radius: 6px;
+    padding: 10px 12px;
+  }
+  .shout-label {
+    font-size: 0.78rem;
+    font-weight: bold;
+    color: #475569;
+    margin-bottom: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .copy-row {
+    display: flex;
+    gap: 6px;
+    align-items: stretch;
+  }
+  .shout-text {
+    flex: 1;
+    background-color: #0f172a;
+    color: #f8fafc;
+    font-family: monospace, sans-serif;
+    font-size: 0.85rem;
+    padding: 8px 10px;
+    border-radius: 4px;
+    margin: 0;
+    word-break: break-all;
+    line-height: 1.4;
+  }
+  .copy-btn {
+    background-color: var(--accent-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    padding: 0 12px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+  .copy-btn:active {
+    background-color: #1d4ed8;
+  }
+  .copy-btn.copied {
+    background-color: #16a34a;
+  }
+  .footer {
+    text-align: center;
+    padding: 16px;
+    background-color: #0f172a;
+    color: #94a3b8;
+    font-size: 0.8rem;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hero">
+    <div class="hero-badge">ALLIANCE OPERATION BRIEFING // JpH</div>
+    <h1>次回王城戦：三つ巴「漁夫の利」＆駐屯維持作戦</h1>
+    <p class="hero-meta">指揮官：QQQ ／ 想定対戦カード：JpH vs MK5（マラオウ） vs OHO（eff）</p>
+  </header>
+
+  <nav class="nav-bar">
+    <a href="#flow">作戦図解</a>
+    <a href="#premise">1. 作戦の前提</a>
+    <a href="#steps">2. 具体的な流れ</a>
+    <a href="#rules">3. 同盟員ルール</a>
+    <a href="#roles">4. 役割分担表</a>
+    <a href="#shouts">5. 指揮官号令集</a>
+  </nav>
+
+  <div class="content">
+    <!-- 作戦図解 -->
+    <div id="flow" class="diagram-wrapper">
+      <div class="diagram-title">【作戦全体図】三つ巴の力学を制する3ステップ</div>
+      <div class="flow-grid">
+        <div class="flow-card">
+          <div class="phase-tag">PHASE 1：奪取</div>
+          <h3>漁夫の利連撃（1〜2秒差）</h3>
+          <p>OHOとMK5を先にぶつけ合わせ、<strong>OHOの集結がMK5駐屯に着弾した「1〜2秒後」</strong>にJpHの連撃を着弾させて低被害で強奪する。</p>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-card">
+          <div class="phase-tag">PHASE 2：切替</div>
+          <h3>ゲンジ駐屯へ神速スイッチ</h3>
+          <p>奪取直後に攻撃部隊を幹部が外部から<strong>強制送還（キック）</strong>。隣接待機中の<strong>ゲンジ（FC3・100万枠）</strong>が即入城し、全員532比率＋指定英雄で埋める。</p>
+        </div>
+        <div class="flow-arrow">▼</div>
+        <div class="flow-card">
+          <div class="phase-tag">PHASE 3：維持</div>
+          <h3>盾兵差し込み＆撤退判断</h3>
+          <p>敵の連撃は1本目着弾と同時に待機組が<strong>「盾兵のみ」を加速補充</strong>して耐え抜く。<br>※敵2同盟の<strong>同時着弾（3秒以内）時のみ5秒前全召還</strong>で回避！</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. 作戦の前提 -->
+    <section id="premise">
+      <h2>1. 作戦の前提・基本方針</h2>
+      <div class="card">
+        <ul>
+          <li><strong>三つ巴（JpH・MK5・OHO）の心理を逆手に取る：</strong>2同盟のタイマン戦と異なり、三つ巴ではOHOとMK5が互いの横槍を警戒して無限連撃を撃ちにくくなります。最初に王城を獲って2同盟から袋叩きにされる展開を避け、<strong>まずはOHOとMK5に王城を奪い合わせて兵力と加速を消耗させます。</strong></li>
+          <li><strong>「OHO着弾直後の漁夫の利」で最小被害奪取：</strong>OHOがMK5駐屯を落としても（疲弊したOHO残党）、落としきれなくても（ボロボロのMK5駐屯）、その<strong>1〜2秒後にJpHの無傷の連撃を叩き込む</strong>ことで最小限の損失で王城を奪取します。</li>
+          <li><strong>「ゲンジ駐屯＋神速差し込み」による占領時間勝利：</strong>奪取後は同盟最強の耐久力を誇る<strong>ゲンジさんの駐屯（FC3・100万枠）</strong>に切り替え、減った前衛を待機組が秒単位で補充し続けることで占領時間を稼ぎ切ります。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2. 具体的な流れ -->
+    <section id="steps">
+      <h2>2. 具体的な作戦の流れ（奪取 〜 駐屯維持）</h2>
+      <div class="card">
+        <h3>① 王城奪取（漁夫の利連撃）の注意点</h3>
+        <ul>
+          <li>OHOの集結着弾タイマーに合わせ、<strong>1〜2秒遅れ</strong>でJpHの連撃（1本目：ほっさーさん、2本目：トシ3886さん等）が着弾するよう出発・加速を調整します。</li>
+          <li>もし1本目の攻撃だけで王城を奪取できた場合、1秒後に着弾する2本目の集結はシステム仕様上自動でUターン（帰還）します。無傷の2本目部隊がそのまま温存されるため、焦らず次の駐屯補充へ回してください。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>② 奪取直後の「ゲンジ駐屯」への切り替え手順</h3>
+        <ul>
+          <li>王城を奪取した瞬間、占領している攻撃部隊（ほっさーさん等）を指揮官・幹部権限で<strong>即座に外部から強制送還（キック）</strong>します。</li>
+          <li>王城の真横に待機していた<strong>ゲンジさん</strong>が単体加速で1番乗りして駐屯を開始し、控えの主力メンバーが即座に100万枠を埋め切ります。</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>③ 駐屯維持中の「差し込み補充」と「5秒前撤退」の判断基準</h3>
+        <ul>
+          <li><strong>単発集結・間隔が空いた連撃の場合（差し込み維持）：</strong>1本目の敵集結が着弾して前衛（盾兵）が削られた瞬間に、待機組が単体行軍＋行軍加速で<strong>最上位の「盾兵」を神速補充</strong>し、2本目以降を受け止めます。</li>
+          <li><strong>敵2同盟の同時着弾（3秒以内に複数重なった時）：</strong>物理的に耐えきれないため、指揮官の号令で<strong>着弾5秒前に全員強制召還（ヒット＆アウェイ）</strong>し、OHOとMK5を城内で殴り合わせてから再び漁夫の利を狙います。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 同盟員へのお願い事項 -->
+    <section id="rules">
+      <h2>3. 同盟員へのお願い事項（厳守ルール）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>参加シチュエーション</th>
+              <th>兵種割合（厳守）</th>
+              <th>乗り手の先頭英雄（1番左に配置）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>攻撃（集結）に乗る時</strong></td>
+              <td><span class="badge b-red">5：2：3</span>（盾50%：槍20%：弓30%）</td>
+              <td><strong>ジェシー、ジャセル、ソユン、ジェロニモ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>防衛（初期駐屯）に入る時</strong></td>
+              <td><span class="badge b-blue">5：3：2</span>（盾50%：槍30%：弓20%）</td>
+              <td><strong>パトリック、セルゲイ</strong></td>
+            </tr>
+            <tr>
+              <td><strong>差し込み（戦闘中の補充）</strong></td>
+              <td><span class="badge b-gold">盾兵のみ（または盾8：槍2）</span></td>
+              <td><strong>パトリック、セルゲイ</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="alert-box">
+        <strong>⚠️ 行動・配置に関する3つの徹底事項</strong>
+        <ul style="margin-top: 6px;">
+          <li><strong>王城周辺への「高級移転」：</strong>集結主およびゲンジ駐屯・差し込み担当の主力は、行軍時間を1秒にするため王城の隣接マスへ遷都してください。</li>
+          <li><strong>差し込み待機組の「行軍1枠空け」：</strong>初期駐屯に入らなかった主力メンバーは、常に1部隊を「王城をタップして部隊編成を終えた画面」で待機させ、1本目の着弾と同時に加速連打で滑り込んでください。</li>
+          <li><strong>砲台（塔）は「リセット（嫌がらせ）」のみ：</strong>砲台は占領維持せず、敵に獲られそうな時だけ遊撃部隊で単発攻撃を入れてゲージをリセットし即帰還します（OHOとMK5に砲台争いをさせて消耗させます）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. メンバー役割分担表 -->
+    <section id="roles">
+      <h2>4. メンバー役割分担表（当日フォーメーション）</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>役割・ポジション</th>
+              <th>担当メンバー（目安）</th>
+              <th>具体的な動き・ミッション</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge b-gold">総指揮官・司令塔</span></td>
+              <td><strong>QQQ</strong></td>
+              <td>OHO/MK5のタイマー監視、連撃・差し込み・5秒前撤退の号令、奪取直後の強制送還（キック）実行。自身は差し込み予備枠で待機。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-blue">王城駐屯メイン（防衛要塞）</span></td>
+              <td><strong>ゲンジ</strong></td>
+              <td>攻撃部隊キック直後に単体加速で王城へ1番乗りし、FC3・100万枠の鉄壁駐屯を展開。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-red">攻撃集結主（漁夫の利連撃）</span></td>
+              <td><strong>ほっさー、トシ3886、ZEROクン 等</strong></td>
+              <td>OHOの集結着弾から「1〜2秒後」に着弾する連撃を主導。奪取後は即帰還（キック）して駐屯・差し込みへ合流。</td>
+            </tr>
+            <tr>
+              <td><span class="badge b-green">初期駐屯 ＆ 神速差し込み組</span></td>
+              <td><strong>とんかつの端っこ、主力メンバー全員</strong></td>
+              <td>初期枠は「532＋パトリック/セルゲイ」で即埋め。枠外メンバーは王城隣接で編成画面を開いて待機し、1本目着弾と同時に「FC3盾兵」を加速補充。</td>
+            </tr>
+            <tr>
+              <td><span class="badge">遊撃・砲台リセット担当</span></td>
+              <td><strong>サブ部隊・機動力重視メンバー</strong></td>
+              <td>砲台（塔）が敵に占領されそうな時のみ単発加速攻撃でゲージをリセットして即帰還（維持はしない）。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 指揮官用ショート号令集 -->
+    <section id="shouts">
+      <h2>5. 【QQQ指揮官用】ワンタップ・ショート号令集</h2>
+      <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0;">※右側の「コピー」ボタンを押すと、ゲーム内チャットにそのまま貼り付けられます。</p>
+      
+      <div class="shout-grid">
+        <div class="shout-item">
+          <div class="shout-label">① 漁夫の利連撃のセット指示</div>
+          <div class="copy-row">
+            <p class="shout-text" id="cmd1">【連撃準備】OHO着弾の1〜2秒後に合わせて連撃セット！乗り手は523＋ジェシー/ジャセル/ソユン/ジェロニモ厳守！</p>
+            <button class="copy-btn" onclick="copyText('cmd1', this)">コピー</button>
+          </div>
+        </div>
+
+        <div class="shout-item">
+          <div class="shout-label">② 奪取直後のゲンジ駐屯切替</div>
+          <div class="copy-row">
+            <p class="shout-text" id="cmd2">【奪取完了】攻撃部隊キックします！ゲンジさん即入城！他は532＋パトリック/セルゲイで加速補充！</p>
+            <button class="copy-btn" onclick="copyText('cmd2', this)">コピー</button>
+          </div>
+        </div>
+
+        <div class="shout-item">
+          <div class="shout-label">③ 連撃に対する差し込み待機</div>
+          <div class="copy-row">
+            <p class="shout-text" id="cmd3">【差し込み準備】敵連撃来ます！待機組は「盾兵のみ＋パトリック/セルゲイ」で編成画面待機、1本目着弾と同時に加速投入！</p>
+            <button class="copy-btn" onclick="copyText('cmd3', this)">コピー</button>
+          </div>
+        </div>
+
+        <div class="shout-item">
+          <div class="shout-label">④ 敵2同盟同時着弾時の緊急撤退</div>
+          <div class="copy-row">
+            <p class="shout-text" id="cmd4">【緊急全引き】敵同時着弾のため受けません！着弾5秒前に全員強制召還（全引き）！空振りさせて漁夫狙います！</p>
+            <button class="copy-btn" onclick="copyText('cmd4', this)">コピー</button>
+          </div>
+        </div>
+
+        <div class="shout-item">
+          <div class="shout-label">⑤ 砲台（塔）リセット指示</div>
+          <div class="copy-row">
+            <p class="shout-text" id="cmd5">【砲台リセット】砲台ゲージ削りに行きます！遊撃組は単発加速で1発入れてすぐ帰還してください（維持不要）！</p>
+            <button class="copy-btn" onclick="copyText('cmd5', this)">コピー</button>
+          </div>
+        </div>
+
+        <div class="shout-item">
+          <div class="shout-label">⑥ 兵種・英雄ミス修正の注意喚起</div>
+          <div class="copy-row">
+            <p class="shout-text" id="cmd6">【編成確認】先頭英雄（1番左）と兵種割合のミス注意！防衛は532＋パトリック/セルゲイのみ！誤編成はキックします！</p>
+            <button class="copy-btn" onclick="copyText('cmd6', this)">コピー</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    JpH Alliance Operation Briefing // 指揮官：QQQ 作成
+  </footer>
+</div>
+
+<script>
+function copyText(elementId, btn) {
+  const text = document.getElementById(elementId).innerText;
+  navigator.clipboard.writeText(text).then(() => {
+    const originalText = btn.innerText;
+    btn.innerText = '完了！';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerText = originalText;
+      btn.classList.remove('copied');
+    }, 1500);
+  });
+}
+</script>
+
+</body>
+</html>
